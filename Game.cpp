@@ -51,12 +51,14 @@ bool Game::Update()
 
 	if (GetAsyncKeyState(VK_RIGHT) && paddle.x_position < WINDOW_WIDTH - paddle.width)
 		paddle.x_position += 2;
-	if (GetAsyncKeyState('d') && paddle.x_position < WINDOW_WIDTH - paddle.width)
+
+	if (GetAsyncKeyState('D') && paddle.x_position < WINDOW_WIDTH - paddle.width)
 		paddle.x_position += 2;
 
 	if (GetAsyncKeyState(VK_LEFT) && paddle.x_position > 0)
 		paddle.x_position -= 2;
-	if (GetAsyncKeyState('a') && paddle.x_position > 0) //added a & d compatability
+
+	if (GetAsyncKeyState('A') && paddle.x_position > 0) //added a & d compatability
 		paddle.x_position -= 2;
 
 	if (GetAsyncKeyState(VK_SPACE) & 0x1)
@@ -64,9 +66,8 @@ bool Game::Update()
 
 	if (GetAsyncKeyState('R') & 0x1)
 		Reset(); 
-	//Added another to not be restrictive to Shit+R
-	if (GetAsyncKeyState('r') & 0x1)
-		Reset();
+
+	
 
 	ball.Update();
 	CheckCollision();
