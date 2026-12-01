@@ -12,6 +12,8 @@ class Game
 
 	Box brick;
 	std::vector<Box> bricks;
+	bool Win = false; 
+	bool Lose = false; 
 
 public:
 	Game();
@@ -20,4 +22,5 @@ public:
 	void Reset();
 	void ResetBall();
 	void CheckCollision();
+	
 };

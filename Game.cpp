@@ -51,14 +51,21 @@ bool Game::Update()
 
 	if (GetAsyncKeyState(VK_RIGHT) && paddle.x_position < WINDOW_WIDTH - paddle.width)
 		paddle.x_position += 2;
+	if (GetAsyncKeyState('d') && paddle.x_position < WINDOW_WIDTH - paddle.width)
+		paddle.x_position += 2;
 
 	if (GetAsyncKeyState(VK_LEFT) && paddle.x_position > 0)
+		paddle.x_position -= 2;
+	if (GetAsyncKeyState('a') && paddle.x_position > 0) //added a & d compatability
 		paddle.x_position -= 2;
 
 	if (GetAsyncKeyState(VK_SPACE) & 0x1)
 		ball.moving = !ball.moving;
 
 	if (GetAsyncKeyState('R') & 0x1)
+		Reset(); 
+	//Added another to not be restrictive to Shit+R
+	if (GetAsyncKeyState('r') & 0x1)
 		Reset();
 
 	ball.Update();
@@ -79,6 +86,27 @@ void Game::Render() const
 	for (int count = 0; count < bricks.size(); count++) {
 		bricks[count].Draw();
 	}
+
+	if (Win == true) {
+		Console::SetCursorPosition(
+			Console::WindowWidth() / 2 - 17,
+			Console::WindowHeight() / 2
+		);
+		std::cout << "You Win! Press R to Restart";
+
+		
+	}
+
+	if (Lose == true) {
+		Console::SetCursorPosition(
+			Console::WindowWidth() / 2 - 18,
+			Console::WindowHeight() / 2
+		);
+		std::cout << "You lose. Press 'R' to play again.";
+
+	
+	}
+
 
 	Console::Lock(false);
 }
@@ -104,8 +132,10 @@ void Game::CheckCollision()
 
 	// TODO #6 - If no bricks remain, pause ball and display (render) victory text with R to reset
 	if (bricks.empty()) {
+		Win = true;
 		ball.x_velocity = 0;
 		ball.y_velocity = 0;
+		
 	}
 
 	if (paddle.Contains(ball.x_position + ball.x_velocity, ball.y_velocity + ball.y_position))
@@ -115,6 +145,7 @@ void Game::CheckCollision()
 
 	// TODO #7 - If ball touches bottom of window, pause ball and display (render) defeat text with R to reset
 	if (ball.y_position + ball.y_velocity >= Console::WindowHeight() - 1) {
+		Lose = true;
 		ball.x_velocity = 0;
 		ball.y_velocity = 0;
 	}
